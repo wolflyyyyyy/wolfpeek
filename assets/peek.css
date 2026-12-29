@@ -1,0 +1,7 @@
+/* WolfPeek: retain native controls and keep the layout footprint stable. */
+.peek{--peek-scale:1.028;--peek-rise:-3px;transform-origin:center;position:relative;isolation:isolate;transition:transform .42s cubic-bezier(.2,.76,.18,1),box-shadow .36s ease;scroll-margin-block:24px}
+.peek:has(:focus-visible){outline:2px solid var(--peek-outline,#3567aa);outline-offset:4px}
+@media (hover:hover) and (pointer:fine) and (min-width:700px) and (prefers-reduced-motion:no-preference){
+ .peek:is(:hover,:has(:focus-visible)){transform:translateY(var(--peek-rise)) scale(var(--peek-scale));box-shadow:0 15px 30px -16px #241b1745,0 3px 8px -5px #241b1721;z-index:2}
+}
+@media (prefers-reduced-motion:reduce){.peek{transition:none}}
