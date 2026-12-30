@@ -1,33 +1,54 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WolfPeek · 从想法到第一项任务</title><style>
+<title>Spark · WolfPeek 演示</title>
+<style>
 *{box-sizing:border-box}
-:root{font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#1e201e;background:#fbfaf6;--accent:#bf3726}
-body{margin:0 auto;width:min(1100px,92%)}button,input,textarea,select{font:inherit;color:inherit}button,a,input,select,textarea{touch-action:manipulation}
-button,select{cursor:pointer}button{background:transparent;padding:0;border:0;transition:background-color .14s,color .14s}
-a{color:inherit;text-decoration:none}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6393ef;outline-offset:2px}
-button:disabled{cursor:default;opacity:.55}button:hover:not(:disabled){filter:brightness(.92)}a:hover{text-decoration:underline;text-underline-offset:4px}
-.flex,header,.heading,.name,.player,.bar{display:flex;align-items:center;gap:10px}.bar,header,.name,.heading{justify-content:space-between}
-header{padding:18px 0;border-bottom:1px solid #dfded8;font-size:14px}header b{font-size:19px;letter-spacing:-.7px}header img{width:44px}
-h1,h2,p,h3{margin:0}.heading{margin:24px 0 19px}h1{font-size:32px;letter-spacing:-1.5px}h1 span{color:var(--accent)}.heading span.info{color:#62645e;font-size:14px}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
-article{min-width:0}.name{margin:12px 0 5px}h2{font-size:21px;letter-spacing:-.7px;line-height:1.4}h2 small{font:13px Arial;color:#6c6b65;margin-left:6px;letter-spacing:0}
-.name a{font-size:13px;font-weight:550;color:#ae3526;white-space:nowrap;padding:5px 0}article>p{color:#5c5a53;line-height:1.7;font-size:15px}
-footer{padding:18px 0;margin-top:28px;border-top:1px solid #dfded8;font-size:13px;color:#706d68}
-[hidden]{display:none!important}.fill{flex:1;min-width:0}.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.panel{container-type:inline-size;height:314px;border-radius:15px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:20px 24px;overflow:hidden;isolation:isolate;border:1px solid #00000008}
-.ui{padding:16px 19px;background:#fff;border-radius:12px;box-shadow:0 5px 15px -6px #181d3120,0 1px 2px #22232510;border:1px solid #00000012;position:relative}
-.ui b{font-size:16px;letter-spacing:-.3px}.mini{font-size:12px;color:#67696a}.ctrl{font-size:13px;padding:7px 12px;border-radius:7px;font-weight:550;background:#f3f2ee;white-space:nowrap}
-.act{background:#24251e;color:#fff}.act:hover{background:#46483f}svg{display:block;flex-shrink:0}
-.spark{background:#ebe9d6;background-image:radial-gradient(#cfcbb5 .7px,transparent .9px);background-size:14px 14px}
-.spark .ui{background:#fffef7;box-shadow:0 7px 17px -8px #554e2535}.spark .badge{width:18px;height:18px;background:#ef642f;clip-path:polygon(43% 0,57% 0,57% 33%,81% 10%,90% 20%,67% 43%,100% 43%,100% 57%,67% 57%,90% 80%,80% 90%,57% 67%,57% 100%,43% 100%,43% 67%,20% 90%,10% 80%,33% 57%,0 57%,0 43%,33% 43%,10% 20%,20% 10%,43% 33%)}
-.spark textarea,.spark input[type=text]{background:transparent;outline-offset:0;border:none;display:block;width:100%;font-weight:650;font-size:20px;line-height:1.35;padding:0;resize:none}.spark textarea{height:61px;margin:16px 0 4px}
-.tabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tabs button{padding:5px 11px;background:#f0efe5;border-radius:6px;color:#4e5144;font-size:13px}.tabs button[aria-pressed=true]{background:#e6ed88;color:#2c341a;font-weight:650}
-.spark .bottom{border-top:1px solid #e5e4d9;margin-top:15px;padding-top:13px}.spark .act{padding:9px 15px}
-#steps{display:grid;gap:2px;margin:10px 0}#steps label{display:flex;gap:8px;align-items:center}#steps input[type=checkbox]{width:17px;height:17px;accent-color:#71841c;cursor:pointer;flex:none}
-#steps input[type=text]{font-size:14px;font-weight:500;padding:6px 0}#steps input:checked+input{text-decoration:line-through;color:#75796c}
-#ideaTitle{font-size:18px;line-height:1.4;margin:10px 0 4px}.progress{height:4px;background:#e8ebd6;border-radius:3px;margin-top:8px}.progress i{display:block;height:100%;background:#8a9c31;border-radius:3px}
+body{margin:0;background:#faf9f6;color:#282720;font:15px/1.5 system-ui,sans-serif}
+main{max-width:526px;margin:5vh auto;padding:0 16px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;padding:6px 9px;cursor:pointer;border:0;border-radius:7px;touch-action:manipulation}
+button:hover{background:#efeee9}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #3066c0;outline-offset:2px}
+[hidden]{display:none!important}
+header,footer,.row,.choices,label{display:flex;align-items:center;gap:8px}
+header,footer,.row{justify-content:space-between}
+h1{font:800 25px/1.1 system-ui;letter-spacing:-1px;margin:0}
+header{margin:0 0 16px}
+header small{color:#77736a;font-size:13px}
+.peek{background:#fffef9;border:1px solid #e4e0d6;box-shadow:0 8px 20px -10px #45372130;border-radius:15px;overflow:hidden}
+#stage{position:relative;container-type:inline-size}
+.paper{padding:19px 22px 12px;height:274px}
+.row b{display:flex;align-items:center;gap:9px;font-size:14px}
+.star{display:inline-block;width:22px;height:22px;background:repeating-conic-gradient(#ec562b 0 14deg,transparent 14deg 36deg);border-radius:50%}
+.row small,.hint,footer{color:#706b5f;font-size:13px}
+textarea{width:100%;height:86px;display:block;padding:0;resize:none;border:0;background:transparent;margin:12px 0 8px;font:bold 21px/1.35 system-ui}
+.choices{gap:6px;font-size:13px}
+.choices button{background:#f2f1ea}
+.choices button[aria-pressed=true]{background:#e3eb95;font-weight:bold}
+.bottom{border-top:1px solid #ece9df;margin-top:16px;padding-top:13px}
+button.primary{background:#292921;color:white;padding:9px 14px;font-size:14px}
+button.primary:hover{background:#474538}
+h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:10px 0}
+meter{appearance:none;width:100%;height:6px;border:0;display:block;background:#e7ead8;border-radius:4px}
+meter::-webkit-meter-bar{border:0;background:#e7ead8}
+meter::-webkit-meter-optimum-value{background:#8c9f28}
+.tasks{margin:12px 0 6px}
+label{min-height:37px}
+input[type=checkbox]{accent-color:#697b16;width:18px;height:18px;cursor:pointer;flex:none;margin:0}
+input[type=text]{border:0;background:none;width:100%;min-width:0;padding:5px 0;font-size:14px}
+input:checked+input{text-decoration:line-through;color:#817e70}
+.edit{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid #ece9df;background:white;padding:7px 13px 7px 20px}
+footer button{color:#333128;font-weight:600}
+.hint{margin:15px 2px}
+.cursor{position:absolute;left:0;top:0;width:21px;pointer-events:none;transition:transform .55s cubic-bezier(.23,.8,.21,1);filter:drop-shadow(0 2px 2px #0003)}
+@container (max-width:370px){.paper{padding:16px 13px 10px}textarea{font-size:18px}.row small{font-size:12px}.choices{gap:2px}.primary{padding-inline:8px}}
+@media(max-width:355px){footer{padding-inline:9px;gap:2px}footer button{padding-inline:4px}header small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cursor{display:none}}
 /* WolfPeek: retain native controls and keep the layout footprint stable. */
 .peek{--peek-scale:1.028;--peek-rise:-3px;transform-origin:center;position:relative;isolation:isolate;transition:transform .42s cubic-bezier(.2,.76,.18,1),box-shadow .36s ease;scroll-margin-block:24px}
 .peek:has(:focus-visible){outline:2px solid var(--peek-outline,#3567aa);outline-offset:4px}
@@ -35,68 +56,215 @@ footer{padding:18px 0;margin-top:28px;border-top:1px solid #dfded8;font-size:13p
  .peek:is(:hover,:has(:focus-visible)){transform:translateY(var(--peek-rise)) scale(var(--peek-scale));box-shadow:0 15px 30px -16px #241b1745,0 3px 8px -5px #241b1721;z-index:2}
 }
 @media (prefers-reduced-motion:reduce){.peek{transition:none}}
-
-body{max-width:535px;margin:6vh auto;padding:0 6px}
-h1{font-size:24px;margin-bottom:15px}
-p{font-size:14px;color:#595e53;margin:16px 0}
-.progress i{transition:width .25s ease}
-@media(max-width:460px){.panel,.ui{padding:12px}.tabs button{padding-inline:7px}.mini{font-size:11px}.spark .act{padding:8px}.spark textarea{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
-<body><h1>从想法到第一项任务</h1>
-<div class="panel peek spark"><div class="ui">
-<div class="bar"><b class="flex"><i class="badge"></i><span id="sparkLabel">刚刚想到</span></b><button class="mini" id="newidea">换个例子 ↗</button></div>
-<div id="capture"><textarea aria-label="写下一个想法" maxlength="72" placeholder="写下一句话…" spellcheck="false">做个桌游拼桌工具，周末总是差一个人。</textarea>
-<div class="tabs" aria-label="项目模板"><button aria-pressed="true">做产品</button><button aria-pressed="false">拍视频</button><button aria-pressed="false">学技能</button></div>
-<div class="bar bottom"><span class="mini">从模板生成三步计划</span><button class="ctrl act" id="create">建成项目 →</button></div></div>
-<div id="plan" hidden><h3 id="ideaTitle" class="cut"></h3><div class="progress"><i></i></div><div id="steps"></div>
-<div class="bar"><span class="mini" role="status" id="doneCount"></span><button class="ctrl" id="editIdea">改想法</button></div></div>
-</div></div>
-
-<p>选个模板，改改第一步再勾掉它。试用内容只在当前页保留。</p>
+<body>
+<main>
+<header><h1>Spark</h1><small>从想法到第一项任务</small></header>
+<div class="peek">
+<div id="stage">
+<div class="paper">
+<div class="row"><b><i class="star"></i><span class="caption">刚刚想到</span></b><small>本地模板</small></div>
+<div class="capture">
+<textarea aria-label="想法" maxlength="64" placeholder="写下一个想法">每次打桌游都差一个人，做个拼桌工具。</textarea>
+<div class="choices"><button aria-pressed="false">做产品</button><button aria-pressed="false">拍视频</button><button aria-pressed="false">学技能</button></div>
+<div class="row bottom"><small>选个模板拆成三步</small><button class="primary" disabled>建成项目 →</button></div>
+</div>
+<div class="plan" hidden>
+<h2></h2><meter max="3" value="0" aria-label="已完成任务"></meter>
+<div class="tasks"></div>
+<div class="row"><small class="count"></small><button class="edit">改想法</button></div>
+</div>
+</div>
+<svg class="cursor" hidden viewBox="0 0 22 27" aria-hidden="true"><path d="M2 2L20 15L12 16L16 24L12 26L8 17L2 22Z" fill="#20201c" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg>
+</div>
+<footer><span id="status"></span><button id="back" hidden>返回我的试用</button><button id="play">播放演示</button></footer>
+</div>
+<p class="hint">点一下就能接着试。换个模板，或改写任务再勾掉它。</p>
+</main>
 <script>
-function spark(root){
- const $=sel=>root.querySelector(sel),text=$('textarea'),tabs=[...root.querySelectorAll('.tabs button')]
- const notes=[text.value,'录一期新手也听得懂的桌游规则。','学会用手机剪一条旅行短片。']
- const plans=[
- ['问 3 位朋友，上一次卡在哪里','画出最关键的一步操作','找一个人试用，记下他停在哪'],
- ['用一句话写出开场','列出三个要拍的镜头','剪出 30 秒试播，发给朋友看'],
- ['选一个可以照着做的小例子','留出 20 分钟，跟着做一遍','关掉教程，独立再做一次']]
- const examples=['先问三位朋友，平时怎么凑一桌','拍一个开局发牌的俯视镜头','选一段 15 秒的旅行素材']
- let type=0,idea=0,last=''
- function choose(i){type=i;tabs.forEach((tab,k)=>tab.setAttribute('aria-pressed',k===i))}
- tabs.forEach((tab,i)=>tab.onclick=()=>choose(i))
- function count(){
-  const n=$('#steps').querySelectorAll(':checked').length
-  $('#doneCount').textContent=n===3?'3 / 3 · 已完成':n+' / 3 完成 · 任务可改写'
-  $('.progress i').style.width=n/3*100+'%'
- }
- function toggle(open){
-  $('#capture').hidden=open;$('#plan').hidden=!open
-  $('#sparkLabel').textContent=open?tabs[type].textContent+' · 我的项目':'刚刚想到'
-  $('#newidea').hidden=open
- }
- text.oninput=()=>$('#create').disabled=!text.value.trim()
- $('#newidea').onclick=()=>{idea=(idea+1)%notes.length;text.value=notes[idea];choose(idea);text.oninput()}
- $('#create').onclick=()=>{
-  const title=text.value.trim()
-  if(!title)return
-  $('#ideaTitle').textContent=title;$('#ideaTitle').title=title
-  const key=type+':'+title
-  if(last!==key){
-   last=key;$('#steps').replaceChildren()
-   plans[type].forEach((s,i)=>{
-    const row=document.createElement('label'),check=document.createElement('input'),task=document.createElement('input')
-    check.type='checkbox';check.onchange=count;check.setAttribute('aria-label','完成任务 '+(i+1))
-    task.type='text';task.maxLength=72;task.setAttribute('aria-label','任务 '+(i+1))
-    task.value=i===0&&notes[type]===title?examples[type]:s
-    row.append(check,task);$('#steps').append(row)
-   })
-  }
-  toggle(true);count()
- }
- $('#editIdea').onclick=()=>toggle(false)
-}
+// WolfPeek · timed steps for a local, synchronous, side-effect-free sample.
+// Each beat is [delay in ms, function]. Hooks can also be used with a framework.
+function peekScene(stage, beats, render) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false, mode = 'ready', i = 0
+  let timer, deadline, left = 0
 
-spark(document.querySelector('.panel'))
+  function cancel() {
+    if (timer == null) return
+    clearTimeout(timer)
+    timer = null
+    left = Math.max(0, deadline - performance.now())
+  }
+  function set(next) {
+    cancel()
+    mode = next
+    render(mode)
+    schedule()
+  }
+  function schedule() {
+    if (mode !== 'playing' || !visible || document.hidden || timer != null) return
+    deadline = performance.now() + left
+    timer = setTimeout(() => {
+      timer = null
+      if (mode !== 'playing' || document.hidden || !visible) return
+      beats[i++][1]()
+      if (mode !== 'playing') return
+      if (i === beats.length) return set('done')
+      left = beats[i][0]
+      schedule()
+    }, left)
+  }
+  function start() {
+    cancel()
+    i = 0
+    left = beats[0][0]
+    set('playing')
+  }
+  function sync() {
+    if (!visible || document.hidden) return cancel()
+    if (mode === 'ready' && !reduce.matches) start()
+    else schedule()
+  }
+  function take() {
+    if (mode !== 'manual') set('manual')
+  }
+  const events = ['pointerdown','focusin','input','keydown','click']
+  events.forEach(type => stage.addEventListener(type, take, true))
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.25
+    sync()
+  }, {threshold: [0, 0.25]})
+  observer.observe(stage)
+  document.addEventListener('visibilitychange', sync)
+  function preference() {
+    if (reduce.matches && mode === 'playing') set('paused')
+  }
+  reduce.addEventListener('change', preference)
+  render(mode)
+  return {
+    start, take,
+    toggle() {
+      if (mode === 'playing') set('paused')
+      else if (mode === 'paused') set('playing')
+      else start()
+    },
+    destroy() {
+      cancel()
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      reduce.removeEventListener('change', preference)
+      events.forEach(type => stage.removeEventListener(type, take, true))
+    }
+  }
+}
+const stage = document.querySelector('#stage')
+const cursor = stage.querySelector('.cursor')
+const play = document.querySelector('#play')
+const back = document.querySelector('#back')
+const original = stage.querySelector('.paper').cloneNode(true)
+const templates = [
+  ['问三位朋友，平时怎么凑一桌','画出发起拼桌的页面','找人试一次报名流程'],
+  ['写一句开场白','列出三个要拍的镜头','剪出 30 秒的试播片段'],
+  ['找一个入门示范','留出 20 分钟练习','关掉教程，独立再做一次']
+]
+function spark(paper) {
+  const find = sel => paper.querySelector(sel)
+  const tabs = [...paper.querySelectorAll('.choices button')]
+  const text = find('textarea')
+  const create = find('.primary')
+  let selected = -1, last
+  function validate(){create.disabled = selected < 0 || !text.value.trim()}
+  function choose(n){
+    selected = n
+    tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===n))
+    validate()
+  }
+  function count(){
+    const n = paper.querySelectorAll(':checked').length
+    find('meter').value = n
+    find('.count').textContent = n+' / 3  完成'
+  }
+  function view(plan){
+    find('.capture').hidden = plan
+    find('.plan').hidden = !plan
+    find('.caption').textContent = plan ? tabs[selected].textContent+' · 我的项目' : '刚刚想到'
+  }
+  function build(){
+    if(create.disabled)return
+    const title = text.value.trim()
+    find('h2').textContent = title
+    find('h2').title = title
+    const key = selected + ':' + title
+    if(last !== key){
+      last = key
+      const rows = templates[selected].map((v,i)=>{
+        const row = document.createElement('label')
+        const check = document.createElement('input')
+        check.type='checkbox'
+        check.setAttribute('aria-label','完成任务 '+(i+1))
+        check.onchange=count
+        const task = document.createElement('input')
+        task.type='text'
+        task.maxLength=72
+        task.setAttribute('aria-label','任务 '+(i+1))
+        task.value=selected===0 && title!==original.querySelector('textarea').value ?
+          ['问三位朋友，遇到过什么困难','画出最关键的一步操作','找一位朋友试用'][i] : v
+        row.append(check,task)
+        return row
+      })
+      find('.tasks').replaceChildren(...rows)
+    }
+    view(true)
+    count()
+  }
+  tabs.forEach((btn,i)=>btn.onclick=()=>choose(i))
+  create.onclick=()=>{build();find('input').focus({preventScroll:true})}
+  text.oninput=validate
+  find('.edit').onclick=()=>{view(false);text.focus({preventScroll:true})}
+  return {paper,find,choose,build,count}
+}
+let demo = spark(stage.querySelector('.paper')), saved, state
+function point(selector){
+  const target=demo.find(selector).getBoundingClientRect()
+  const box=stage.getBoundingClientRect()
+  const scale=stage.offsetWidth/box.width
+  const x=(target.left-box.left+target.width*.7)*scale
+  const y=(target.top-box.top+target.height*.65)*scale
+  cursor.removeAttribute('hidden')
+  cursor.style.transform='translate('+x+'px,'+y+'px)'
+}
+const scene = peekScene(stage, [
+  [700,()=>point('.choices button')],
+  [700,()=>demo.choose(0)],
+  [500,()=>point('.primary')],
+  [800,()=>{demo.build();point('input')}],
+  [900,()=>{demo.find('input').checked=true;demo.count();cursor.setAttribute('hidden','')}],
+  [1800,()=>{}]
+],mode=>{
+  state=mode
+  cursor.setAttribute('hidden','')
+  document.querySelector('#status').textContent={
+    ready:'可直接试用',playing:'演示中',paused:'已暂停',done:'演示结束',manual:'试用中'
+  }[mode]
+  play.textContent={playing:'暂停',paused:'继续',ready:'播放演示'}[mode]||'重播'
+})
+play.onclick=()=>{
+  if(state==='playing'||state==='paused')return scene.toggle()
+  if(state==='manual' && !saved){
+    saved=demo
+    back.hidden=false
+  }
+  const copy=original.cloneNode(true)
+  demo.paper.replaceWith(copy)
+  demo=spark(copy)
+  scene.start()
+}
+back.onclick=()=>{
+  scene.take()
+  demo.paper.replaceWith(saved.paper)
+  demo=saved
+  saved=null
+  back.hidden=true
+  play.focus({preventScroll:true})
+}
 </script></body></html>

@@ -1,4 +1,4 @@
 interface:
   display_name: "WolfPeek"
-  short_description: "从真实产品中选出一个值得体验的操作，做成可嵌入、能独立试用的前端演示"
-  default_prompt: "用 $wolfpeek 读这个项目，选一个最有说服力的操作，做成支持鼠标、键盘和触屏的前端试用卡。"
+  short_description: "将产品的关键操作做成会自动演示、随时可以接手试用的交互小窗"
+  default_prompt: "用 $wolfpeek 看这个项目，挑一个最能说明用途的操作，做成几秒钟能看懂、可随时接管并能重播的前端演示。"
